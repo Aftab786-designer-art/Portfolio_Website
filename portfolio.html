@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Aftab Bashir | WordPress & Web Expert</title>
+
+<!-- Google Fonts + Bootstrap + Font Awesome + AOS + GSAP -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: #0a0f1e;
+  color: #eef2ff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #3b82f6;
+  --secondary: #facc15;
+  --accent: #10b981;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  position: fixed;
+  background: rgba(10, 20, 35, 0.95);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 30px 20px;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  z-index: 1050;
+  box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+}
+
+.sidebar h2 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #38bdf8, #facc15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+
+.sidebar p {
+  color: #9ca3af;
+  font-size: 14px;
+  border-bottom: 1px solid #2d3a5e;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cbd5e6;
+  padding: 12px 15px;
+  margin: 8px 0;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sidebar a i { width: 26px; font-size: 1.2rem; }
+.sidebar a:hover {
+  background: linear-gradient(95deg, #38bdf8, #3b82f6);
+  color: #0a0f1e;
+  transform: translateX(6px);
+}
+
+.main { margin-left: 280px; transition: margin 0.3s; }
+
+.menu-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1100;
+  background: #3b82f6;
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: none;
+  cursor: pointer;
+  color: white;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 991px) {
+  .sidebar { left: -300px; }
+  .sidebar.active { left: 0; }
+  .menu-btn { display: block; }
+  .main { margin-left: 0; }
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at 10% 30%, #0f172a, #020617);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #38bdf8;
+  filter: blur(140px);
+  opacity: 0.15;
+  animation: pulseGlow 6s infinite alternate;
+}
+@keyframes pulseGlow {
+  0% { opacity: 0.1; transform: scale(1);}
+  100% { opacity: 0.25; transform: scale(1.2);}
+}
+.hero h1 { font-size: 4.5rem; font-weight: 800; }
+.highlight { color: #facc15; text-shadow: 0 0 15px rgba(250,204,21,0.5); }
+
+.btn-main {
+  background: linear-gradient(90deg, #3b82f6, #38bdf8);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  color: white;
+  transition: all 0.3s;
+  box-shadow: 0 6px 18px rgba(59,130,246,0.4);
+}
+.btn-main:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #facc15, #eab308);
+  color: #0f172a;
+}
+.btn-outline-custom {
+  background: transparent;
+  border: 2px solid #38bdf8;
+  padding: 10px 26px;
+  border-radius: 40px;
+  color: #38bdf8;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline-custom:hover { background: #38bdf8; color: #0a0f1e; }
+
+/* Marquee */
+.marquee-container {
+  background: #0f172ad9;
+  backdrop-filter: blur(4px);
+  border-top: 1px solid #334155;
+  border-bottom: 1px solid #334155;
+  padding: 12px 0;
+  overflow: hidden;
+}
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 22s linear infinite;
+  font-weight: 500;
+}
+.marquee-text span { margin: 0 35px; color: #facc15; }
+@keyframes scrollText {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.section { padding: 90px 40px; border-bottom: 1px solid rgba(56, 189, 248, 0.1); }
+.section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+}
+.section h2:after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #38bdf8, #facc15);
+  border-radius: 4px;
+}
+
+/* Skill bars */
+.skill-item { margin-bottom: 24px; }
+.skill-header { display: flex; justify-content: space-between; }
+.skill-bar-bg { background: #1e293b; border-radius: 20px; height: 10px; overflow: hidden; margin-top: 5px; }
+.skill-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #facc15); border-radius: 20px; transition: width 1.2s ease; }
+
+/* Service Cards - Modern Dark Style matching template but with site colors */
+.services-wrapper {
+  background: #0f172a;
+  border-radius: 48px;
+  padding: 60px 30px;
+  margin-top: 20px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.service-card-modern {
+  background: #111827;
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  height: 100%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.service-card-modern i {
+  font-size: 3rem;
+  background: linear-gradient(135deg, #facc15, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+  display: inline-block;
+}
+.service-card-modern h4 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 600;
+}
+.service-card-modern p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.service-card-modern:hover {
+  transform: translateY(-10px);
+  border-color: #38bdf8;
+  box-shadow: 0 25px 35px -12px rgba(56,189,248,0.4);
+}
+
+/* Project Cards */
+.project-card {
+  background: #111827;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.4s;
+  border: 1px solid #1e2a3e;
+  height: 100%;
+}
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: #38bdf8;
+  box-shadow: 0 20px 30px -12px rgba(56,189,248,0.2);
+}
+.project-card .card-body { padding: 1.8rem; }
+.project-card i { font-size: 2.2rem; color: #facc15; margin-bottom: 15px; display: inline-block; }
+.project-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.project-link:hover { color: #facc15; }
+
+/* Contact Form */
+.contact-form {
+  background: #0f172ad9;
+  backdrop-filter: blur(8px);
+  padding: 35px;
+  border-radius: 32px;
+  border: 1px solid #2d3a66;
+}
+input, textarea {
+  width: 100%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 12px 18px;
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 18px;
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Popup */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: none;
+}
+.popup-card {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, #0f172a, #0a0f1e);
+  padding: 40px 35px;
+  border-radius: 40px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  z-index: 2001;
+  display: none;
+  border: 1px solid #38bdf8;
+  animation: popupBounce 0.4s ease;
+}
+@keyframes popupBounce {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.social-floating {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.social-floating a {
+  background: #1e293b;
+  width: 48px;
+  height: 48px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  transition: 0.3s;
+}
+.social-floating a:hover { background: #38bdf8; transform: scale(1.15); color: #000; }
+
+.instagram-card {
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+  border-radius: 28px;
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.instagram-card:hover { transform: scale(1.02); }
+
+.footer {
+  background: #030712;
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  border-top: 1px solid #1e2a3e;
+}
+.whatsapp-link {
+  background: #25D366;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.whatsapp-link:hover { background: #128C7E; color: white; }
+</style>
+</head>
+<body>
+
+<div class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+
+<div class="sidebar" id="sidebar">
+  <h2>Aftab Bashir</h2>
+  <p><i class="fas fa-code"></i> WordPress & Web Expert</p>
+  <a href="#home"><i class="fas fa-home"></i> Home</a>
+  <a href="#about"><i class="fas fa-user-astronaut"></i> About</a>
+  <a href="#skills"><i class="fas fa-cogs"></i> Skills</a>
+  <a href="#services"><i class="fas fa-bolt"></i> Services</a>
+  <a href="#projects"><i class="fas fa-laptop-code"></i> Projects</a>
+  <a href="#contact"><i class="fas fa-paper-plane"></i> Contact</a>
+  <div class="mt-4 text-center"><small><i class="fas fa-envelope"></i> aftabbashir610@gmail.com</small></div>
+  <div class="mt-2 text-center"><a href="https://wa.me/923213856798" target="_blank" class="whatsapp-link"><i class="fab fa-whatsapp"></i> +92 321 3856798</a></div>
+</div>
+
+<div class="main">
+  <div class="marquee-container">
+    <div class="marquee-text">
+      <span>⚡ WordPress Expert</span> <span>🚀 Elementor Pro</span> 
+      <span>📱 WooCommerce</span> <span>🏠 Real Estate</span> 
+      <span>⚡ Speed Optimization</span> <span>🚀 Responsive Redesign</span>
+    </div>
+  </div>
+
+  <section id="home" class="hero section" data-aos="fade-up">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8" data-aos="fade-right">
+          <h1>I'm <span class="highlight">Aftab Bashir</span></h1>
+          <div class="typed-text mb-3"><i class="fas fa-terminal"></i> <span id="dynamicRole"></span></div>
+          <p class="lead">WordPress & Web Apps Developer | 85+ Projects Delivered</p>
+          <div class="mt-4">
+            <button class="btn-main me-3" onclick="openPopup()"><i class="fas fa-handshake"></i> Hire Me</button>
+            <a href="#projects" class="btn-outline-custom"><i class="fas fa-arrow-down"></i> See Work</a>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+          <i class="fas fa-shield-alt" style="font-size: 12rem; color: #38bdf850;"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="row">
+        <div class="col-lg-7">
+          <p style="font-size: 1.2rem;">I'm Aftab Bashir, a professional WordPress & web developer with 4+ years of experience. I specialize in creating high-converting landing pages, WooCommerce stores, service websites for plumbing, car rental, real estate, and more. I also provide speed optimization, security hardening, and responsive redesign services.</p>
+          <p><i class="fas fa-check-circle text-warning"></i> ✅ 85+ projects delivered &nbsp;|&nbsp; <i class="fas fa-trophy text-warning"></i> 50+ Happy Clients</p>
+          <p><i class="fas fa-envelope"></i> <strong>Email:</strong> aftabbashir610@gmail.com</p>
+          <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> +92 321 3856798</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="instagram-card" onclick="window.open('https://www.instagram.com/aftabbashir78', '_blank')">
+            <i class="fab fa-instagram"></i>
+            <h5>Follow on Instagram</h5>
+            <p>@aftabbashir78 | Portfolio Updates</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section" data-aos="fade-right">
+    <div class="container">
+      <h2>Technical Skills</h2>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="skill-item"><div class="skill-header"><span>WordPress/Elementor</span><span>98%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="98"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>HTML5/CSS3/JS</span><span>95%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="95"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>WooCommerce</span><span>94%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="94"></div></div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="skill-item"><div class="skill-header"><span>Speed Optimization</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="90"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Security Hardening</span><span>88%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="88"></div></div></div>
+          <div class="skill-item"><div class="skill-header"><span>Java/Spring Boot</span><span>85%</span></div><div class="skill-bar-bg"><div class="skill-fill" data-width="85"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I OFFER SECTION - Redesigned with modern cards matching site theme -->
+  <section id="services" class="section" data-aos="zoom-in">
+    <div class="container">
+      <div class="services-wrapper">
+        <h2 style="text-align:center; font-size:2.5rem; margin-bottom:20px; color:#ffffff; position:relative; display:block;">
+          What I Offer
+        </h2>
+        <p style="text-align:center; color:#94a3b8; margin-bottom:50px;">Specialized WordPress & Web Development Services</p>
+        
+        <div style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center;">
+          
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fab fa-elementor" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px; display:inline-block;"></i>
+            <h4 style="color:#ffffff; font-size:1.3rem;">Elementor Landing Pages</h4>
+            <p style="color:#cbd5e1; font-size:14px;">High-converting landing pages designed for services and lead generation. Custom designs for multiple clients.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-store" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">WooCommerce Store Setups</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Complete e-commerce solutions with payment integration, product management, and inventory systems.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-tachometer-alt" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Speed Optimization Projects</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Improved loading speed, Core Web Vitals, and performance scores for better SEO & user experience.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-shield-alt" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Security Hardening Projects</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Malware cleanup, firewall setup, vulnerability fixes, and ongoing protection for your website.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-mobile-alt" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Responsive Redesign Projects</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Mobile-friendly redesigns for outdated websites, ensuring seamless experience on all devices.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-car" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Car Rental Websites</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Custom booking systems, vehicle catalogs, and online reservation portals for rental businesses.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-home" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Real Estate Websites</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Property listings, agent profiles, mortgage calculators, and IDX integration for realtors.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-wrench" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Plumbing & Service Sites</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Service booking, emergency contact, pricing tables, and location-based service pages.</p>
+          </div>
+
+          <div style="width:300px; background:#111827; border-radius:24px; padding:28px 22px; text-align:center; transition:0.3s; border:1px solid rgba(59,130,246,0.4);">
+            <i class="fas fa-blog" style="font-size:40px; background:linear-gradient(135deg, #facc15, #38bdf8); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:15px;"></i>
+            <h4 style="color:#ffffff;">Professional Blogging</h4>
+            <p style="color:#cbd5e1; font-size:14px;">Content strategy, blog setup, SEO optimization, and engaging blog designs.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2>Latest Projects</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="card-body">
+              <i class="fas fa-map-marked-alt fa-3x mb-3"></i>
+              <h5>Viakasi Map Solution</h5>
+              <p>Interactive mapping platform with location services & real-time data integration.</p>
+              <a href="https://map.viakasi.co.za/" target="_blank" class="project-link">View Project <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="card-body">
+              <i class="fas fa-tools fa-3x mb-3"></i>
+              <h5>Home Maintenance Dubai</h5>
+              <p>Professional home maintenance & repair services booking website.</p>
+              <a href="https://homemaintenanceservicesdubai.site" target="_blank" class="project-link">View Project <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="card-body">
+              <i class="fas fa-taxi fa-3x mb-3"></i>
+              <h5>Airport SUV Florida</h5>
+              <p>Premium airport transfer & luxury SUV rental service website.</p>
+              <a href="https://www.airportsuvfl.com/" target="_blank" class="project-link">View Project <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" data-aos="flip-up">
+    <div class="container">
+      <h2>Let's Connect</h2>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="contact-form">
+            <h4><i class="fas fa-paper-plane"></i> Send a Message</h4>
+            <form id="contactForm" onsubmit="return handleFormSubmit(event)">
+              <input type="text" id="nameInput" placeholder="Full Name" required>
+              <input type="email" id="emailInput" placeholder="Email Address" required>
+              <textarea rows="4" id="msgInput" placeholder="Your message..." required></textarea>
+              <button type="submit" class="btn-main w-100"><i class="fas fa-envelope"></i> Send Message</button>
+            </form>
+            <p class="mt-3 small text-center"><i class="fas fa-envelope"></i> <strong>aftabbashir610@gmail.com</strong></p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="bg-dark p-4 rounded-4 h-100">
+            <h4><i class="fas fa-map-marker-alt text-warning"></i> Reach Out</h4>
+            <p><i class="fab fa-whatsapp"></i> <strong>+92 321 3856798</strong> <a href="https://wa.me/923213856798" target="_blank" class="whatsapp-link ms-2"><i class="fab fa-whatsapp"></i> Chat Now</a></p>
+            <p><i class="fas fa-envelope"></i> <strong>aftabbashir610@gmail.com</strong></p>
+            <div class="mt-3 d-flex gap-3">
+              <a href="https://github.com/Aftab786-designer-art" target="_blank" class="text-white fs-3"><i class="fab fa-github"></i></a>
+              <a href="https://www.facebook.com/aftabdev786/" target="_blank" class="text-white fs-3"><i class="fab fa-facebook"></i></a>
+              <a href="https://www.instagram.com/aftabbashir78" target="_blank" class="text-white fs-3"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Aftab Bashir — Crafted with <i class="fas fa-heart text-danger"></i> | Email: aftabbashir610@gmail.com | WhatsApp: +92 321 3856798</p>
+  </footer>
+</div>
+
+<div class="social-floating">
+  <a href="mailto:aftabbashir610@gmail.com"><i class="fas fa-envelope"></i></a>
+  <a href="https://wa.me/923213856798" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  <a href="https://github.com/Aftab786-designer-art" target="_blank"><i class="fab fa-github"></i></a>
+  <a href="https://www.instagram.com/aftabbashir78" target="_blank"><i class="fab fa-instagram"></i></a>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+<div class="popup-card" id="popupCard">
+  <i class="fas fa-briefcase fa-3x" style="color:#facc15"></i>
+  <h3>Hire Aftab Bashir</h3>
+  <p>📧 <strong>aftabbashir610@gmail.com</strong></p>
+  <p><i class="fab fa-whatsapp"></i> <strong>+92 321 3856798</strong></p>
+  <button class="btn-main mt-2" onclick="closePopup()">Close</button>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 120 });
+  gsap.registerPlugin(ScrollTrigger);
+  
+  function toggleSidebar() { document.getElementById('sidebar').classList.toggle('active'); }
+  function openPopup() { document.getElementById('popupCard').style.display = 'block'; document.getElementById('overlay').style.display = 'block'; }
+  function closePopup() { document.getElementById('popupCard').style.display = 'none'; document.getElementById('overlay').style.display = 'none'; }
+
+  const skillFills = document.querySelectorAll('.skill-fill');
+  function animateSkills() { skillFills.forEach(fill => { const w = fill.getAttribute('data-width'); if (w && !fill.style.width) fill.style.width = w + '%'; }); }
+  const skillsSec = document.getElementById('skills');
+  if (skillsSec) new IntersectionObserver((e) => { if (e[0].isIntersecting) { animateSkills(); observer.disconnect(); } }, { threshold: 0.3 }).observe(skillsSec);
+  
+  const roles = ["WordPress Expert", "Elementor Specialist", "WooCommerce Developer", "Security & Speed Optimizer"];
+  let r = 0, c = 0, span = document.getElementById('dynamicRole');
+  function type() { if (!span) return; if (c < roles[r].length) { span.innerHTML += roles[r][c]; c++; setTimeout(type, 95); } else setTimeout(erase, 2000); }
+  function erase() { if (c > 0) { span.innerHTML = roles[r].substring(0, c-1); c--; setTimeout(erase, 45); } else { r = (r+1) % roles.length; setTimeout(type, 300); } }
+  if(span) setTimeout(type, 300);
+  
+  function handleFormSubmit(e) { e.preventDefault(); alert(`✨ Thanks! Message sent to aftabbashir610@gmail.com. I'll respond within 24h.`); document.getElementById('contactForm').reset(); return false; }
+  document.querySelectorAll('.sidebar a').forEach(l => l.addEventListener('click', () => { if (window.innerWidth <= 991) document.getElementById('sidebar').classList.remove('active'); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
+</script>
+</body>
+</html>
